@@ -220,4 +220,112 @@ export const lessons = {
     code: `const sonlar = [1, 2, 3, 4, 5];\n\nconst kvadratlar = sonlar.map((n) => n * n);\nconst juftlar = sonlar.filter((n) => n % 2 === 0);\n\nconsole.log(kvadratlar); // [1, 4, 9, 16, 25]\nconsole.log(juftlar);    // [2, 4]`,
   },
   ],
+    cpp: [
+    {
+      slug: "cpp-nima",
+      title: "C++ nima?",
+      text: [
+        "C++ juda tez ishlaydigan til. Undan o'yinlar, brauzerlar va dasturlash olimpiadalarida foydalaniladi.",
+        "cout ekranga chiqaradi. Dastur main() funksiyasidan boshlanadi. Har bir buyruq oxirida nuqtali vergul (;) qo'yiladi.",
+      ],
+      code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Salom, C++!" << endl;\n    return 0;\n}`,
+    },
+    {
+      slug: "ozgaruvchilar",
+      title: "O'zgaruvchilar",
+      text: [
+        "C++ da o'zgaruvchi yaratganda uning turini aytish shart: int butun son, double kasr son, string matn, bool to'g'ri yoki noto'g'ri.",
+      ],
+      code: `#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string ism = "Ali";\n    int yosh = 20;\n    double boy = 1.75;\n    bool talaba = true;\n\n    cout << ism << " " << yosh << endl;\n    return 0;\n}`,
+    },
+    {
+      slug: "shartlar",
+      title: "Shartlar (if / else)",
+      text: [
+        "Shart if bilan yoziladi, sharti qavs () ichida, bajariladigan kod esa figurali qavs {} ichida bo'ladi.",
+      ],
+      code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int yosh = 18;\n\n    if (yosh >= 18) {\n        cout << "Katta" << endl;\n    } else {\n        cout << "Kichik" << endl;\n    }\n    return 0;\n}`,
+    },
+    {
+      slug: "tsikllar",
+      title: "Tsikllar (for)",
+      text: [
+        "for tsikli uch qismdan iborat: boshlanish, davom etish sharti va har safar o'zgarish. JavaScript'dagiga juda o'xshash.",
+      ],
+      code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        cout << "Son: " << i << endl;\n    }\n    return 0;\n}`,
+    },
+  ],
+
+  java: [
+    {
+      slug: "java-nima",
+      title: "Java nima?",
+      text: [
+        "Java katta dasturlar, bank tizimlari va Android ilovalari uchun keng ishlatiladigan til.",
+        "Java'da hamma kod class ichida yoziladi. Dastur main metodidan boshlanadi, System.out.println esa ekranga chiqaradi.",
+      ],
+      code: `public class Main {\n    public static void main(String[] args) {\n        System.out.println("Salom, Java!");\n    }\n}`,
+    },
+    {
+      slug: "ozgaruvchilar",
+      title: "O'zgaruvchilar",
+      text: [
+        "Java'da ham o'zgaruvchi turi aytiladi: int butun son, double kasr son, String matn (bosh harf bilan!), boolean to'g'ri yoki noto'g'ri.",
+      ],
+      code: `public class Main {\n    public static void main(String[] args) {\n        String ism = "Ali";\n        int yosh = 20;\n        double boy = 1.75;\n        boolean talaba = true;\n\n        System.out.println(ism + " " + yosh);\n    }\n}`,
+    },
+    {
+      slug: "shartlar",
+      title: "Shartlar (if / else)",
+      text: [
+        "Shart tuzilishi C++ va JavaScript'dagi bilan bir xil: if (shart) { ... } else { ... }.",
+      ],
+      code: `public class Main {\n    public static void main(String[] args) {\n        int yosh = 18;\n\n        if (yosh >= 18) {\n            System.out.println("Katta");\n        } else {\n            System.out.println("Kichik");\n        }\n    }\n}`,
+    },
+    {
+      slug: "tsikllar",
+      title: "Tsikllar (for)",
+      text: [
+        "Java'da for tsikli ham boshqa tillardagi kabi: boshlanish, shart va o'zgarish.",
+      ],
+      code: `public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            System.out.println("Son: " + i);\n        }\n    }\n}`,
+    },
+  ],
+
+  sql: [
+    {
+      slug: "sql-nima",
+      title: "SQL nima?",
+      text: [
+        "SQL ma'lumotlar bazasi bilan gaplashish tili. Ma'lumotlar jadvallarda saqlanadi: ustunlar (maydonlar) va qatorlar (yozuvlar) bo'ladi.",
+        "SELECT jadvaldan ma'lumot oladi. Yulduzcha (*) hamma ustunlarni olish degani.",
+      ],
+      code: `SELECT * FROM talabalar;`,
+    },
+    {
+      slug: "select-where",
+      title: "SELECT va WHERE",
+      text: [
+        "Kerakli ustunlarni nomi bilan yozish mumkin. WHERE esa faqat shartga mos qatorlarni tanlaydi.",
+      ],
+      code: `SELECT ism, yosh\nFROM talabalar\nWHERE yosh >= 18;`,
+    },
+    {
+      slug: "insert-update-delete",
+      title: "Qo'shish, o'zgartirish, o'chirish",
+      text: [
+        "INSERT yangi qator qo'shadi, UPDATE mavjud qatorni o'zgartiradi, DELETE o'chiradi.",
+        "UPDATE va DELETE da albatta WHERE yozing. Aks holda jadvaldagi hamma qatorga ta'sir qiladi!",
+      ],
+      code: `INSERT INTO talabalar (ism, yosh) VALUES ('Ali', 20);\n\nUPDATE talabalar SET yosh = 21 WHERE ism = 'Ali';\n\nDELETE FROM talabalar WHERE ism = 'Ali';`,
+    },
+    {
+      slug: "saralash",
+      title: "Saralash va cheklash",
+      text: [
+        "ORDER BY natijani tartiblaydi (ASC o'sish, DESC kamayish tartibida). LIMIT natijalar sonini cheklaydi.",
+      ],
+      code: `SELECT ism, yosh\nFROM talabalar\nORDER BY yosh DESC\nLIMIT 3;`,
+    },
+  ],
 };

@@ -6,6 +6,7 @@ import CodeEditor from "../../../../components/CodeEditor";
 import CompleteButton from "../../../../components/CompleteButton";
 import Quiz from "../../../../components/Quiz";
 import { quizzes } from "../../../../data/quizzes";
+export const instant = false;
 
 export function generateStaticParams() {
   return Object.entries(lessons).flatMap(([slug, list]) =>

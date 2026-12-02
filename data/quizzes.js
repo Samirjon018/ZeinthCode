@@ -26,4 +26,20 @@ export const quizzes = {
   "python/shartlar": [
     { q: "Pythonda if shartidan keyin nima yoziladi?", options: ["Figurali qavs {", "Ikki nuqta :", "Nuqtali vergul ;"], answer: 1 },
   ],
+    "cpp/cpp-nima": [
+    { q: "C++ da ekranga chiqarish uchun nima ishlatiladi?", options: ["cout", "print()", "echo"], answer: 0 },
+    { q: "Har bir buyruq oxirida nima qo'yiladi?", options: ["Nuqta", "Nuqtali vergul (;)", "Ikki nuqta"], answer: 1 },
+  ],
+  "java/java-nima": [
+    { q: "Java'da ekranga chiqaruvchi buyruq qaysi?", options: ["System.out.println", "console.log", "cout"], answer: 0 },
+    { q: "Java'da hamma kod nima ichida yoziladi?", options: ["class", "div", "table"], answer: 0 },
+  ],
+  "sql/sql-nima": [
+    { q: "SQL nima uchun kerak?", options: ["Sahifani bezash uchun", "Ma'lumotlar bazasi bilan ishlash uchun", "Rasm chizish uchun"], answer: 1 },
+    { q: "Hamma ustunni tanlash belgisi qaysi?", options: ["*", "#", "&"], answer: 0 },
+  ],
+  "sql/insert-update-delete": [
+    { q: "Yangi qator qo'shuvchi buyruq qaysi?", options: ["DELETE", "INSERT", "SELECT"], answer: 1 },
+    { q: "UPDATE va DELETE da nega WHERE yoziladi?", options: ["Chiroyli bo'lishi uchun", "Hamma qatorga ta'sir qilmasligi uchun", "Tezroq ishlashi uchun"], answer: 1 },
+  ],
 };

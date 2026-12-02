@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { languages } from "../../../data/languages";
 import { lessons } from "../../../data/lessons";
 import LessonLink from "../../../components/LessonLink";
+export const instant = false;
 
 export function generateStaticParams() {
   return languages.map((l) => ({ slug: l.slug }));

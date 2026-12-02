@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} Zeinth Code. Barcha huquqlar himoyalangan.
+        © 2026 Zeinth Code. Barcha huquqlar himoyalangan.
       </div>
     </footer>
   );
