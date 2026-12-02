@@ -4,7 +4,8 @@ import { languages } from "../../../../data/languages";
 import { lessons } from "../../../../data/lessons";
 import CodeEditor from "../../../../components/CodeEditor";
 import CompleteButton from "../../../../components/CompleteButton";
-
+import Quiz from "../../../../components/Quiz";
+import { quizzes } from "../../../../data/quizzes";
 
 export const instant = false;
 
@@ -43,6 +44,13 @@ export default async function LessonPage({ params }) {
   </pre>
 )}
 
+
+{quizzes[`${slug}/${lesson.slug}`] && (
+  <Quiz
+    key={`${slug}/${lesson.slug}`}
+    questions={quizzes[`${slug}/${lesson.slug}`]}
+  />
+)}
 
 <CompleteButton lang={slug} lessonSlug={lesson.slug} />
 
