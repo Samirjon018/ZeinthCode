@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   const lesson = (lessons[slug] || []).find((l) => l.slug === lessonSlug);
   if (!lang || !lesson) return {};
   return {
-    title: `${lesson.title} | ${lang.name} | KodMaktab`,
+    title: `${lesson.title} | ${lang.name} | Zeinth Code`,
     description: lesson.text[0],
   };
 }

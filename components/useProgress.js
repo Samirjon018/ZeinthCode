@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
 
-const KEY = "kodmaktab-progress";
+const KEY = "Zeinth Code-progress";
 
 function read() {
   try {

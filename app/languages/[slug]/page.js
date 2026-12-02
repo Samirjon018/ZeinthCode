@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
   const lang = languages.find((l) => l.slug === slug);
   if (!lang) return {};
   return {
-    title: `${lang.name} darslari | KodMaktab`,
+    title: `${lang.name} darslari | Zeinth Code`,
     description: lang.desc,
   };
 }
