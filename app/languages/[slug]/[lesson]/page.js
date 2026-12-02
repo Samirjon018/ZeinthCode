@@ -7,7 +7,22 @@ import CompleteButton from "../../../../components/CompleteButton";
 import Quiz from "../../../../components/Quiz";
 import { quizzes } from "../../../../data/quizzes";
 
-export const instant = false;
+export function generateStaticParams() {
+  return Object.entries(lessons).flatMap(([slug, list]) =>
+    list.map((l) => ({ slug, lesson: l.slug }))
+  );
+}
+
+export async function generateMetadata({ params }) {
+  const { slug, lesson: lessonSlug } = await params;
+  const lang = languages.find((l) => l.slug === slug);
+  const lesson = (lessons[slug] || []).find((l) => l.slug === lessonSlug);
+  if (!lang || !lesson) return {};
+  return {
+    title: `${lesson.title} | ${lang.name} | KodMaktab`,
+    description: lesson.text[0],
+  };
+}
 
 export default async function LessonPage({ params }) {
   const { slug, lesson: lessonSlug } = await params;

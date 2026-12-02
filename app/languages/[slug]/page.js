@@ -4,7 +4,19 @@ import { languages } from "../../../data/languages";
 import { lessons } from "../../../data/lessons";
 import LessonLink from "../../../components/LessonLink";
 
-export const instant = false;
+export function generateStaticParams() {
+  return languages.map((l) => ({ slug: l.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const lang = languages.find((l) => l.slug === slug);
+  if (!lang) return {};
+  return {
+    title: `${lang.name} darslari | KodMaktab`,
+    description: lang.desc,
+  };
+}
 
 export default async function LessonPage({ params })  {
   const { slug } = await params;
