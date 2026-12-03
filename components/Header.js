@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AuthButton from "./AuthButton";
 
 export default function Header() {
   return (
@@ -17,8 +18,10 @@ export default function Header() {
             rel="noreferrer"
             className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-emerald-500 hover:text-white"
           >
+           
             GitHub
           </a>
+           <AuthButton />
         </nav>
       </div>
     </header>
