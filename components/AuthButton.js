@@ -26,6 +26,7 @@ export default function AuthButton() {
   const logout = () => supabase.auth.signOut();
 
   if (!ready) return <div className="h-8 w-32" />;
+  
 
   if (!user) {
     return (

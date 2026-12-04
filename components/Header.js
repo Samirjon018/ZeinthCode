@@ -7,6 +7,7 @@ const links = [
   { href: "/", label: "Bosh sahifa" },
   { href: "/#tillar", label: "Tillar" },
   { href: "/#nega", label: "Afzalliklar" },
+  { href: "/profile", label: "Profil" },
 ];
 
 export default function Header() {
