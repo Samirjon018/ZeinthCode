@@ -25,7 +25,7 @@ export default function Home() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-emerald-500/20 blur-3xl" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:py-28">
+       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-20 lg:grid-cols-2 lg:py-28">
           <div>
             <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
               Yangi boshlovchilar uchun
@@ -53,7 +53,7 @@ export default function Home() {
               <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
               <span className="h-3 w-3 rounded-full bg-green-500/80" />
             </div>
-            <pre className="overflow-x-auto p-6 text-sm leading-7 text-emerald-300">
+            <pre className="overflow-x-auto p-4 text-xs leading-6 text-emerald-300 sm:p-6 sm:text-sm sm:leading-7">
 {`function salom(ism) {
   return "Salom, " + ism + "!";
 }

@@ -20,20 +20,23 @@ export default function CodeEditor({ lang, initialCode }) {
   const [doc, setDoc] = useState(buildDoc(lang, initialCode));
 
   return (
-    <div className="mt-8 grid gap-4 md:grid-cols-2">
+    <div className="mt-6 grid gap-4 md:grid-cols-2">
       <div>
-        <div className="mb-2 flex items-center justify-between">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="font-semibold">Kod</span>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setDoc(buildDoc(lang, code))}
-              className="rounded-lg bg-emerald-500 px-4 py-1.5 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
+              className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
             >
               ▶ Ishga tushirish
             </button>
             <button
-              onClick={() => { setCode(initialCode); setDoc(buildDoc(lang, initialCode)); }}
-              className="rounded-lg border border-slate-700 px-3 py-1.5 text-sm hover:border-emerald-500"
+              onClick={() => {
+                setCode(initialCode);
+                setDoc(buildDoc(lang, initialCode));
+              }}
+              className="rounded-lg border border-slate-700 px-3 py-2 text-sm hover:border-emerald-500"
             >
               Asliga qaytarish
             </button>
@@ -43,16 +46,19 @@ export default function CodeEditor({ lang, initialCode }) {
           value={code}
           onChange={(e) => setCode(e.target.value)}
           spellCheck={false}
-          className="h-72 w-full resize-none rounded-xl border border-slate-800 bg-slate-900 p-4 font-mono text-sm text-emerald-300 outline-none focus:border-emerald-500"
+          autoCapitalize="off"
+          autoCorrect="off"
+          autoComplete="off"
+          className="h-64 w-full resize-none rounded-xl border border-slate-800 bg-slate-900 p-4 font-mono text-base text-emerald-300 outline-none focus:border-emerald-500 md:h-72 md:text-sm"
         />
       </div>
       <div>
-        <div className="mb-2 py-1.5 font-semibold">Natija</div>
+        <div className="mb-2 py-2 font-semibold">Natija</div>
         <iframe
           title="Natija"
           srcDoc={doc}
           sandbox="allow-scripts"
-          className="h-72 w-full rounded-xl bg-white"
+          className="h-64 w-full rounded-xl bg-white md:h-72"
         />
       </div>
     </div>

@@ -43,7 +43,7 @@ export default async function LessonPage({ params }) {
           ← {lang.name} darslari
         </Link>
         <p className="mt-6 text-sm text-emerald-400">{index + 1}-dars</p>
-        <h1 className="mt-1 text-3xl font-bold">{lesson.title}</h1>
+        <h1 className="mt-1 text-2xl font-bold sm:text-3xl">{lesson.title}</h1>
 
         <div className="mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
           {lesson.text.map((p, i) => (
