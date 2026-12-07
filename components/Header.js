@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import AuthButton from "./AuthButton";
+import StreakBadge from "./StreakBadge";
 
 const links = [
   { href: "/", label: "Bosh sahifa" },
@@ -41,6 +42,7 @@ export default function Header() {
             </a>
           </nav>
 
+          <StreakBadge />
           <AuthButton />
 
           <button
