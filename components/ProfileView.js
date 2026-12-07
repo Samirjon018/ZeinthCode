@@ -6,9 +6,12 @@ import { languages } from "../data/languages";
 import { lessons } from "../data/lessons";
 import { useProgress } from "./useProgress";
 import Avatar from "./Avatar";
+import { useActivity } from "./useActivity";
+import { XP_LESSON, XP_QUIZ_POINT, levelInfo } from "../lib/xp";
 
 export default function ProfileView() {
   const { progress } = useProgress();
+  const { streak } = useActivity();
   const [user, setUser] = useState(null);
   const [ready, setReady] = useState(false);
   const [results, setResults] = useState({});
@@ -78,10 +81,15 @@ export default function ProfileView() {
 
   const quizList = Object.values(results);
   const quizAvg = quizList.length
+  
     ? Math.round(
         (quizList.reduce((s, r) => s + r.score / r.total, 0) / quizList.length) * 100
       )
     : 0;
+    const xp =
+  done * XP_LESSON +
+  quizList.reduce((s, r) => s + r.score, 0) * XP_QUIZ_POINT;
+const { level, inLevel } = levelInfo(xp);
 
   const name = user.user_metadata?.full_name || user.email;
 
@@ -95,6 +103,7 @@ export default function ProfileView() {
              size={64}
                        />
           <div>
+            
             <h1 className="text-2xl font-bold sm:text-3xl">{name}</h1>
             <p className="text-slate-400">Mening progressim</p>
           </div>
@@ -105,6 +114,30 @@ export default function ProfileView() {
             <p className="text-3xl font-bold text-emerald-400">
               {done} / {total}
             </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+  <div className="rounded-xl border border-orange-500/30 bg-orange-500/5 p-5">
+    <p className="text-3xl font-bold text-orange-300">🔥 {streak}</p>
+    <p className="mt-1 text-sm text-slate-400">kun ketma-ket</p>
+  </div>
+  <div className="rounded-xl border border-slate-800 bg-slate-900 p-5">
+    <p className="text-3xl font-bold text-yellow-300">⭐ {xp} XP</p>
+    <p className="mt-1 text-sm text-slate-400">
+      dars: +{XP_LESSON} XP, to'g'ri javob: +{XP_QUIZ_POINT} XP
+    </p>
+  </div>
+  <div className="rounded-xl border border-slate-800 bg-slate-900 p-5">
+    <p className="text-3xl font-bold text-emerald-400">{level}-daraja</p>
+    <div className="mt-3 h-2 w-full rounded-full bg-slate-800">
+      <div
+        className="h-2 rounded-full bg-emerald-500 transition-all"
+        style={{ width: `${inLevel}%` }}
+      />
+    </div>
+    <p className="mt-1 text-xs text-slate-500">
+      Keyingi darajagacha {100 - inLevel} XP
+    </p>
+  </div>
+</div>
             <p className="mt-1 text-sm text-slate-400">tugatilgan darslar</p>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-900 p-5">

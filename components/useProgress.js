@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "../lib/supabase";
+import { recordActivity } from "./useActivity";
 
 const KEY = "kodmaktab-progress"; // o'zgartirmang: eski progress saqlanib qoladi
 
@@ -96,6 +97,8 @@ export function useProgress() {
       ? list.filter((s) => s !== lessonSlug)
       : [...list, lessonSlug];
     write(data);
+        write(data);
+    if (!wasDone) recordActivity();
 
     if (currentUser) {
       if (wasDone) {

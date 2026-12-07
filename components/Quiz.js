@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
-
+import { recordActivity } from "./useActivity";
 export default function Quiz({ questions, lang, lessonSlug }) {
   const [picked, setPicked] = useState({});
   const [status, setStatus] = useState(""); // "", "saved", "login"
@@ -13,6 +13,7 @@ export default function Quiz({ questions, lang, lessonSlug }) {
   useEffect(() => {
     if (!finished) return;
     let cancelled = false;
+    recordActivity();
 
     (async () => {
       const { data } = await supabase.auth.getSession();

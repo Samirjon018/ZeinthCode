@@ -14,7 +14,7 @@ export default function CompleteButton({ lang, lessonSlug }) {
           : "mt-8 rounded-lg border border-slate-700 px-5 py-2.5 font-semibold hover:border-emerald-500"
       }
     >
-      {done ? "✓ Tugatildi" : "Darsni tugatdim"}
+     {done ? "✓ Tugatildi (+10 XP)" : "Darsni tugatdim (+10 XP)"}
     </button>
   );
 }
