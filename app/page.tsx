@@ -2,6 +2,7 @@ import Link from "next/link";
 import { languages } from "../data/languages";
 import { lessons } from "../data/lessons";
 import CardProgress from "../components/CardProgress";
+import ContinueButton from "../components/ContinueButton";
 
 const features = [
   { icon: "⌨️", title: "Brauzerda kod yozing", desc: "Hech narsa o'rnatmasdan, darsning o'zida kod yozib natijani darhol ko'ring." },
@@ -40,9 +41,7 @@ const stats = [
               <Link href="#tillar" className="rounded-lg bg-emerald-500 px-6 py-3 font-semibold text-slate-950 hover:bg-emerald-400">
                 O'rganishni boshlash
               </Link>
-              <Link href="/languages/html/html-nima" className="rounded-lg border border-slate-700 px-6 py-3 font-semibold hover:border-emerald-500">
-                Birinchi dars
-              </Link>
+              <ContinueButton />
             </div>
           </div>
 

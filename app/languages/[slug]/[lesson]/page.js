@@ -6,6 +6,7 @@ import CodeEditor from "../../../../components/CodeEditor";
 import CompleteButton from "../../../../components/CompleteButton";
 import Quiz from "../../../../components/Quiz";
 import { quizzes } from "../../../../data/quizzes";
+import TrackLesson from "../../../../components/TrackLesson";
 export const instant = false;
 
 export function generateStaticParams() {
@@ -38,6 +39,7 @@ export default async function LessonPage({ params }) {
 
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
+      <TrackLesson lang={slug} lesson={lesson.slug} />
       <div className="mx-auto max-w-3xl px-6 py-10">
         <Link href={`/languages/${slug}`} className="text-sm text-slate-400 hover:text-white">
           ← {lang.name} darslari
