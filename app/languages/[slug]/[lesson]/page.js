@@ -7,6 +7,7 @@ import CompleteButton from "../../../../components/CompleteButton";
 import Quiz from "../../../../components/Quiz";
 import { quizzes } from "../../../../data/quizzes";
 import TrackLesson from "../../../../components/TrackLesson";
+import PythonEditor from "../../../../components/PythonEditor";
 export const instant = false;
 
 export function generateStaticParams() {
@@ -54,7 +55,9 @@ export default async function LessonPage({ params }) {
         </div>
 
         <h2 className="mt-8 font-semibold">O'zingiz sinab ko'ring</h2>
-{["html", "css", "javascript"].includes(slug) ? (
+{slug === "python" ? (
+  <PythonEditor initialCode={lesson.code} />
+) : ["html", "css", "javascript"].includes(slug) ? (
   <CodeEditor lang={slug} initialCode={lesson.code} />
 ) : (
   <pre className="mt-3 overflow-x-auto rounded-xl bg-slate-900 p-5 text-sm text-emerald-300">
