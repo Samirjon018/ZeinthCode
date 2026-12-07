@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import Avatar from "./Avatar";
 
 export default function AuthButton() {
   const [user, setUser] = useState(null);
@@ -41,9 +42,11 @@ export default function AuthButton() {
 
   return (
     <div className="flex items-center gap-3">
-      {user.user_metadata?.avatar_url && (
-        <img src={user.user_metadata.avatar_url} alt="" className="h-8 w-8 rounded-full" />
-      )}
+     <Avatar
+  src={user.user_metadata?.avatar_url || user.user_metadata?.picture}
+  name={user.user_metadata?.full_name || user.email}
+  size={32}
+/>
       <span className="hidden text-sm text-slate-200 sm:inline">
         {user.user_metadata?.full_name || user.email}
       </span>

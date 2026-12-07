@@ -156,6 +156,78 @@ export const lessons = {
       ],
       code: `const mevalar = ["olma", "anor", "uzum"];\nconsole.log(mevalar[0]);\nconsole.log(mevalar.length);\n\nmevalar.push("nok");\nconsole.log(mevalar);`,
     },
+        {
+      slug: "malumot-turlari",
+      title: "Ma'lumot turlari",
+      text: [
+        "JavaScript'da qiymatlarning turi bor: number (son), string (matn), boolean (true yoki false), undefined (qiymat berilmagan) va null (ataylab bo'sh qoldirilgan).",
+        "typeof operatori qiymatning turini ko'rsatadi.",
+      ],
+      code: `console.log(typeof 42);\nconsole.log(typeof "salom");\nconsole.log(typeof true);\n\nlet x;\nconsole.log(typeof x);`,
+    },
+    {
+      slug: "operatorlar",
+      title: "Operatorlar",
+      text: [
+        "Arifmetik operatorlar: + qo'shish, - ayirish, * ko'paytirish, / bo'lish, % bo'lishdan qoldiq.",
+        "Mantiqiy operatorlar shartlarni birlashtiradi: && (va), || (yoki), ! (emas).",
+      ],
+      code: `let a = 10;\nlet b = 3;\nconsole.log(a + b);\nconsole.log(a % b);\n\nlet yosh = 20;\nlet talaba = true;\nconsole.log(yosh >= 18 && talaba);\nconsole.log(!talaba);`,
+    },
+    {
+      slug: "satrlar",
+      title: "Satrlar bilan ishlash",
+      text: [
+        "Satr (matn) ustida ishlash uchun tayyor metodlar bor: length uzunligini beradi, toUpperCase() katta harflarga, toLowerCase() kichik harflarga o'giradi.",
+        "includes() matn ichida so'z borligini tekshiradi, slice() esa matnning bir qismini kesib oladi.",
+      ],
+      code: `const matn = "Zeinth Code";\nconsole.log(matn.length);\nconsole.log(matn.toUpperCase());\nconsole.log(matn.includes("Code"));\nconsole.log(matn.slice(0, 6));`,
+    },
+    {
+      slug: "obyektlar",
+      title: "Obyektlar",
+      text: [
+        "Obyekt ma'lumotlarni nom: qiymat juftliklari ko'rinishida saqlaydi. Masalan, bir odam haqidagi ma'lumotlar.",
+        "Qiymatga nuqta orqali murojaat qilinadi: odam.ism. Yangi xususiyat ham shunday qo'shiladi. Obyektni to'liq ko'rsatish uchun JSON.stringify() ishlatiladi.",
+      ],
+      code: `const odam = {\n  ism: "Ali",\n  yosh: 20,\n  shahar: "Samarqand"\n};\n\nconsole.log(odam.ism);\nodam.yosh = 21;\nodam.kasb = "dasturchi";\nconsole.log(JSON.stringify(odam));`,
+    },
+    {
+      slug: "massiv-metodlari",
+      title: "Massiv metodlari: map va filter",
+      text: [
+        "forEach massivning har bir elementi uchun kodni ishlatadi. map har bir elementni o'zgartirib yangi massiv yaratadi, filter esa shartga mos elementlarni ajratib oladi.",
+        "Bu uchala metod real loyihalarda juda ko'p ishlatiladi.",
+      ],
+      code: `const sonlar = [1, 2, 3, 4, 5];\n\nconst ikkilangan = sonlar.map(function (s) {\n  return s * 2;\n});\nconsole.log(ikkilangan);\n\nconst juftlar = sonlar.filter(function (s) {\n  return s % 2 === 0;\n});\nconsole.log(juftlar);\n\nsonlar.forEach(function (s) {\n  console.log("Son: " + s);\n});`,
+    },
+    {
+      slug: "arrow-funksiyalar",
+      title: "Arrow funksiyalar",
+      text: [
+        "Arrow funksiya funksiyani qisqaroq yozish usuli: function so'zi o'rniga strelka (=>) ishlatiladi.",
+        "Agar funksiya faqat bitta ifodani qaytarsa, return va figurali qavslarni tashlab yozish mumkin.",
+      ],
+      code: `const qosh = (a, b) => a + b;\nconsole.log(qosh(2, 3));\n\nconst sonlar = [1, 2, 3, 4];\nconst kvadratlar = sonlar.map((s) => s * s);\nconsole.log(kvadratlar);`,
+    },
+    {
+      slug: "dom",
+      title: "DOM: sahifani o'zgartirish",
+      text: [
+        "Brauzer sahifani elementlar daraxti (DOM) sifatida ko'radi. JavaScript yordamida sahifaga yangi element qo'shish yoki mavjudini o'zgartirish mumkin.",
+        "createElement yangi element yaratadi, textContent unga matn beradi, append esa sahifaga qo'shadi. Natija o'ng tomondagi oynada ko'rinadi.",
+      ],
+      code: `const sarlavha = document.createElement("h2");\nsarlavha.textContent = "Salom, DOM!";\nsarlavha.style.color = "tomato";\ndocument.body.append(sarlavha);\n\nconst matn = document.createElement("p");\nmatn.textContent = "Bu element JavaScript bilan yaratildi.";\ndocument.body.append(matn);`,
+    },
+    {
+      slug: "hodisalar",
+      title: "Hodisalar (events)",
+      text: [
+        "Hodisa foydalanuvchining harakati: tugma bosish, matn yozish va boshqalar. addEventListener hodisani kutib turadi va u sodir bo'lganda funksiyani ishga tushiradi.",
+        "Quyidagi misolda tugma bosilganda son bittaga oshadi. Natija oynasida tugmani bosib ko'ring.",
+      ],
+      code: `let son = 0;\n\nconst tugma = document.createElement("button");\ntugma.textContent = "Bosing";\ndocument.body.append(tugma);\n\nconst natija = document.createElement("p");\nnatija.textContent = "Bosishlar soni: 0";\ndocument.body.append(natija);\n\ntugma.addEventListener("click", () => {\n  son++;\n  natija.textContent = "Bosishlar soni: " + son;\n});`,
+    },
   ],
 
   python: [

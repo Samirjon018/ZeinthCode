@@ -11,15 +11,14 @@ const features = [
 ];
 
 export default function Home() {
-  const lessonMap = lessons as Record<string, unknown[]>;
-  const totalLessons = Object.values(lessonMap).reduce((sum, l) => sum + l.length, 0);
+ const lessonMap = lessons as Record<string, unknown[]>;
+const totalLessons = Object.values(lessonMap).reduce((sum, l) => sum + l.length, 0);
 
-  const stats = [
-    { value: languages.length, label: "ta til" },
-    { value: totalLessons, label: "ta dars" },
-    { value: "100%", label: "bepul" },
-  ];
-
+const stats = [
+  { value: languages.length, label: "ta til" },
+  { value: totalLessons, label: "ta dars" },
+  { value: "100%", label: "bepul" },
+];
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
       {/* Hero */}

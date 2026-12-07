@@ -5,6 +5,7 @@ import { supabase } from "../lib/supabase";
 import { languages } from "../data/languages";
 import { lessons } from "../data/lessons";
 import { useProgress } from "./useProgress";
+import Avatar from "./Avatar";
 
 export default function ProfileView() {
   const { progress } = useProgress();
@@ -88,13 +89,11 @@ export default function ProfileView() {
     <main className="min-h-screen bg-slate-950 text-slate-100">
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
         <div className="flex items-center gap-4">
-          {user.user_metadata?.avatar_url && (
-            <img
-              src={user.user_metadata.avatar_url}
-              alt=""
-              className="h-16 w-16 rounded-full"
-            />
-          )}
+         <Avatar 
+         src={user.user_metadata?.avatar_url || user.user_metadata?.picture}
+         name={name}
+             size={64}
+                       />
           <div>
             <h1 className="text-2xl font-bold sm:text-3xl">{name}</h1>
             <p className="text-slate-400">Mening progressim</p>
