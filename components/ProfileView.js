@@ -172,9 +172,19 @@ const { level, inLevel } = levelInfo(xp);
                   <h2 className="text-lg font-semibold">
                     {lang.icon} {lang.name}
                   </h2>
-                  <span className="text-sm text-slate-400">
-                    {langDone} / {list.length} dars
-                  </span>
+                <div className="flex items-center gap-3">
+  {list.length > 0 && langDone === list.length && (
+    <Link
+      href={`/certificate/${lang.slug}`}
+      className="rounded-lg bg-emerald-500 px-3 py-1 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
+    >
+      🎓 Sertifikat
+    </Link>
+  )}
+   <span className="text-sm text-slate-400">
+    {langDone} / {list.length} dars
+  </span>
+    </div>
                 </div>
                 <div className="mt-3 h-2 w-full rounded-full bg-slate-800">
                   <div
